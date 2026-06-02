@@ -82,7 +82,7 @@ async function initializeDatabase() {
         id                          INT             NOT NULL AUTO_INCREMENT,
         profile_id                  INT             NOT NULL,
         top_language                VARCHAR(100)    DEFAULT NULL,
-        languages_used              JSON            DEFAULT NULL,
+        languages_used              TEXT,
         total_stars                 INT             NOT NULL DEFAULT 0,
         total_forks                 INT             NOT NULL DEFAULT 0,
         total_watchers              INT             NOT NULL DEFAULT 0,
