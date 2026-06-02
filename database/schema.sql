@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   profile_completeness INT            DEFAULT 0,
   created_at_github   DATETIME        DEFAULT NULL,
   updated_at_github   DATETIME        DEFAULT NULL,
-  analyzed_at         DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  analyzed_at         DATETIME        DEFAULT NULL,
   updated_at          DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
   PRIMARY KEY (id),
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS repo_insights (
   avg_repo_age_days         INT             NOT NULL DEFAULT 0,
   -- Repo with most recent activity
   most_recently_updated_repo VARCHAR(200)   DEFAULT NULL,
-  analyzed_at               DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  analyzed_at               DATETIME        DEFAULT NULL,
 
   PRIMARY KEY (id),
   UNIQUE KEY uq_profile_id  (profile_id),

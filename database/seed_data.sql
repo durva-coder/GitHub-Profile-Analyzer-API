@@ -36,7 +36,7 @@ INSERT INTO profiles (
  'San Francisco', '@github', 'https://github.blog',
  'octocat@github.com', NULL,
  8, 8, 22834, 9, NULL, 'User', 2854.25, 71,
- '2011-01-25 18:44:36', '2026-05-22 11:38:32', NOW()),
+ '2011-01-25 18:44:36', '2026-05-22 11:38:32', '2026-06-02 18:00:00'),
 
 -- 2. torvalds (Linus Torvalds)
 (1024025, 'torvalds', 'Linus Torvalds',
@@ -45,7 +45,7 @@ INSERT INTO profiles (
  'Portland, OR', 'Linux Foundation', 'https://kernel.org',
  NULL, NULL,
  8, 0, 234000, 0, NULL, 'User', 29250.00, 57,
- '2011-09-04 21:56:23', '2026-05-30 08:12:45', NOW()),
+ '2011-09-04 21:56:23', '2026-05-30 08:12:45', '2026-06-02 18:00:00'),
 
 -- 3. gaearon (Dan Abramov — React core team)
 (810438, 'gaearon', 'Dan Abramov',
@@ -54,7 +54,7 @@ INSERT INTO profiles (
  NULL, '@meta', 'https://overreacted.io',
  NULL, 'dan_abramov',
  248, 48, 92000, 171, NULL, 'User', 371.00, 71,
- '2011-05-25 18:12:00', '2026-05-28 14:33:10', NOW()),
+ '2011-05-25 18:12:00', '2026-05-28 14:33:10', '2026-06-02 18:00:00'),
 
 -- 4. sindresorhus
 (170270, 'sindresorhus', 'Sindre Sorhus',
@@ -63,7 +63,7 @@ INSERT INTO profiles (
  'Thailand', NULL, 'https://sindresorhus.com',
  NULL, 'sindresorhus',
  1224, 98, 77000, 0, NULL, 'User', 62.91, 71,
- '2010-04-10 22:31:38', '2026-06-01 09:44:12', NOW()),
+ '2010-04-10 22:31:38', '2026-06-01 09:44:12', '2026-06-02 18:00:00'),
 
 -- 5. tj (TJ Holowaychuk — Express.js creator)
 (25254, 'tj', 'TJ Holowaychuk',
@@ -72,7 +72,7 @@ INSERT INTO profiles (
  'Victoria, Canada', 'Apex', 'https://apex.sh',
  NULL, 'tjholowaychuk',
  296, 42, 23500, 136, NULL, 'User', 79.39, 71,
- '2008-12-08 10:15:00', '2026-04-12 16:20:33', NOW()),
+ '2008-12-08 10:15:00', '2026-04-12 16:20:33', '2026-06-02 18:00:00'),
 
 -- 6. yyx990803 (Evan You — Vue.js creator)
 (499550, 'yyx990803', 'Evan You',
@@ -81,7 +81,7 @@ INSERT INTO profiles (
  'Singapore', '@vuejs @vitejs', 'https://evanyou.me',
  NULL, 'youyuxi',
  68, 10, 92000, 86, NULL, 'User', 1352.94, 86,
- '2010-10-28 14:28:55', '2026-05-31 11:08:22', NOW()),
+ '2010-10-28 14:28:55', '2026-05-31 11:08:22', '2026-06-02 18:00:00'),
 
 -- 7. addyosmani (Addy Osmani — Chrome DevTools)
 (110953, 'addyosmani', 'Addy Osmani',
@@ -90,7 +90,7 @@ INSERT INTO profiles (
  'California', 'Google', 'https://addyosmani.com',
  'addy.osmani@gmail.com', 'addyosmani',
  320, 35, 19800, 1879, NULL, 'User', 61.88, 100,
- '2009-08-31 05:15:44', '2026-05-20 07:55:30', NOW()),
+ '2009-08-31 05:15:44', '2026-05-20 07:55:30', '2026-06-02 18:00:00'),
 
 -- 8. microsoft (Organization account)
 (6154722, 'microsoft', 'Microsoft',
@@ -99,7 +99,7 @@ INSERT INTO profiles (
  'Redmond, Washington', 'Microsoft', 'https://opensource.microsoft.com',
  'opensource@microsoft.com', 'Microsoft',
  4862, 0, 56200, 0, NULL, 'Organization', 11.56, 100,
- '2013-02-07 07:09:11', '2026-06-01 15:30:00', NOW());
+ '2013-02-07 07:09:11', '2026-06-01 15:30:00', '2026-06-02 18:00:00');
 
 
 -- ============================================================
@@ -124,7 +124,7 @@ INSERT INTO repo_insights (
  21503, 164995, 21503, 2687.88,
  'Spoon-Knife', 13839, 'https://github.com/octocat/Spoon-Knife',
  'Spoon-Knife', 157429, 'https://github.com/octocat/Spoon-Knife',
- 0, 6, 0, 2, 6, 4339, 'Spoon-Knife', NOW()),
+ 0, 6, 0, 2, 6, 4339, 'Spoon-Knife', '2026-06-02 18:00:00'),
 
 -- 2. torvalds
 (2,
@@ -132,7 +132,7 @@ INSERT INTO repo_insights (
  241000, 68000, 241000, 30125.00,
  'linux', 198000, 'https://github.com/torvalds/linux',
  'linux', 62000,  'https://github.com/torvalds/linux',
- 0, 7, 0, 0, 8, 4800, 'linux', NOW()),
+ 0, 7, 0, 0, 8, 4800, 'linux', '2026-06-02 18:00:00'),
 
 -- 3. gaearon
 (3,
@@ -140,7 +140,7 @@ INSERT INTO repo_insights (
  152000, 31400, 152000, 612.90,
  'redux', 60800, 'https://github.com/reduxjs/redux',
  'create-react-app', 24600, 'https://github.com/facebook/create-react-app',
- 98, 201, 12, 44, 204, 2800, 'react', NOW()),
+ 98, 201, 12, 44, 204, 2800, 'react', '2026-06-02 18:00:00'),
 
 -- 4. sindresorhus
 (4,
@@ -148,7 +148,7 @@ INSERT INTO repo_insights (
  198000, 18700, 198000, 161.77,
  'awesome', 340000, 'https://github.com/sindresorhus/awesome',
  'awesome', 28900,  'https://github.com/sindresorhus/awesome',
- 512, 1100, 18, 24, 1200, 3200, 'execa', NOW()),
+ 512, 1100, 18, 24, 1200, 3200, 'execa', '2026-06-02 18:00:00'),
 
 -- 5. tj
 (5,
@@ -156,7 +156,7 @@ INSERT INTO repo_insights (
  88000, 14200, 88000, 297.30,
  'commander.js', 24100, 'https://github.com/tj/commander.js',
  'commander.js', 9800,  'https://github.com/tj/commander.js',
- 82, 240, 44, 18, 278, 4100, 'commander.js', NOW()),
+ 82, 240, 44, 18, 278, 4100, 'commander.js', '2026-06-02 18:00:00'),
 
 -- 6. yyx990803
 (6,
@@ -164,7 +164,7 @@ INSERT INTO repo_insights (
  261000, 42000, 261000, 3838.24,
  'vue', 208000, 'https://github.com/vuejs/vue',
  'vue', 32000,  'https://github.com/vuejs/vue',
- 30, 62, 2, 8, 60, 3500, 'vite', NOW()),
+ 30, 62, 2, 8, 60, 3500, 'vite', '2026-06-02 18:00:00'),
 
 -- 7. addyosmani
 (7,
@@ -172,7 +172,7 @@ INSERT INTO repo_insights (
  62000, 9800, 62000, 193.75,
  'essential-js-design-patterns', 28800, 'https://github.com/addyosmani/essential-js-design-patterns',
  'backbone-fundamentals', 4200, 'https://github.com/addyosmani/backbone-fundamentals',
- 142, 295, 22, 48, 272, 4000, 'performance-budgets', NOW()),
+ 142, 295, 22, 48, 272, 4000, 'performance-budgets', '2026-06-02 18:00:00'),
 
 -- 8. microsoft
 (8,
@@ -180,7 +180,7 @@ INSERT INTO repo_insights (
  1840000, 498000, 1840000, 378.44,
  'TypeScript', 102000, 'https://github.com/microsoft/TypeScript',
  'vscode', 88000,  'https://github.com/microsoft/vscode',
- 2800, 4400, 88, 220, 4642, 2600, 'vscode', NOW());
+ 2800, 4400, 88, 220, 4642, 2600, 'vscode', '2026-06-02 18:00:00');
 
 
 -- ============================================================

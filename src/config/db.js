@@ -5,16 +5,16 @@ require('dotenv').config();
 
 // Create a connection pool for efficient connection reuse
 const pool = mysql.createPool({
-  host:               process.env.DB_HOST     || 'localhost',
-  port:               parseInt(process.env.DB_PORT || '3306', 10),
-  user:               process.env.DB_USER     || 'root',
-  password:           process.env.DB_PASSWORD || '',
-  database:           process.env.DB_NAME     || 'github_analyzer',
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.DB_PORT || '3306', 10),
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'github_analyzer',
   waitForConnections: true,
-  connectionLimit:    10,
-  queueLimit:         0,
-  timezone:           '+00:00',
-  charset:            'utf8mb4',
+  connectionLimit: 10,
+  queueLimit: 0,
+  timezone: '+00:00',
+  charset: 'utf8mb4',
 });
 
 /**
@@ -65,7 +65,7 @@ async function initializeDatabase() {
         profile_completeness INT             DEFAULT 0,
         created_at_github    DATETIME        DEFAULT NULL,
         updated_at_github    DATETIME        DEFAULT NULL,
-        analyzed_at          DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        analyzed_at          DATETIME        DEFAULT NULL,
         updated_at           DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
         UNIQUE KEY uq_github_id (github_id),
@@ -100,7 +100,7 @@ async function initializeDatabase() {
         original_repos              INT             NOT NULL DEFAULT 0,
         avg_repo_age_days           INT             NOT NULL DEFAULT 0,
         most_recently_updated_repo  VARCHAR(200)    DEFAULT NULL,
-        analyzed_at                 DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        analyzed_at                 DATETIME        DEFAULT NULL,
         PRIMARY KEY (id),
         UNIQUE KEY uq_profile_id (profile_id),
         CONSTRAINT fk_repo_profile
