@@ -1,0 +1,153 @@
+{
+  "info": {
+    "_postman_id": "github-profile-analyzer-v1",
+    "name": "GitHub Profile Analyzer API",
+    "description": "A collection for the GitHub Profile Analyzer API — analyze GitHub users and retrieve stored insights.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string",
+      "description": "Change to your deployed URL for production testing"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Verify the API is up and running."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/analyze/torvalds",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "analyze", "torvalds"]
+        },
+        "description": "Fetches the GitHub profile for the given username, computes insights, and stores/updates them in MySQL.\n\nReplace `torvalds` with any valid GitHub username.\n\nOn first call → 201 Created\nOn repeat call → 200 OK (re-analyzed)"
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Profile — octocat",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/analyze/octocat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "analyze", "octocat"]
+        },
+        "description": "Analyze GitHub's own mascot account."
+      },
+      "response": []
+    },
+    {
+      "name": "List All Profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles?page=1&limit=20&sort=analyzed_at&order=desc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"],
+          "query": [
+            { "key": "page",  "value": "1",           "description": "Page number (default: 1)" },
+            { "key": "limit", "value": "20",           "description": "Results per page (default: 20, max: 100)" },
+            { "key": "sort",  "value": "analyzed_at",  "description": "Sort by: followers | public_repos | total_stars | analyzed_at | engagement_score" },
+            { "key": "order", "value": "desc",         "description": "Sort order: asc | desc" }
+          ]
+        },
+        "description": "Returns a paginated list of all analyzed profiles.\n\nSort options: `followers`, `public_repos`, `total_stars`, `analyzed_at`, `engagement_score`"
+      },
+      "response": []
+    },
+    {
+      "name": "List Profiles — Sort by Stars",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles?sort=total_stars&order=desc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"],
+          "query": [
+            { "key": "sort",  "value": "total_stars" },
+            { "key": "order", "value": "desc" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/torvalds",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "torvalds"]
+        },
+        "description": "Returns full stored profile data + all repo insights for the given username."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/torvalds",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "torvalds"]
+        },
+        "description": "Removes the profile and all related repo insights from the database (cascaded delete)."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze — Invalid Username",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/analyze/this--is--invalid!!",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "analyze", "this--is--invalid!!"]
+        },
+        "description": "Should return 400 Bad Request with a validation error message."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze — Non-Existent User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/analyze/thisdoesnotexist999xyz",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "analyze", "thisdoesnotexist999xyz"]
+        },
+        "description": "Should return 404 Not Found (from GitHub API)."
+      },
+      "response": []
+    }
+  ]
+}
