@@ -66,7 +66,7 @@ async function initializeDatabase() {
         created_at_github    DATETIME        DEFAULT NULL,
         updated_at_github    DATETIME        DEFAULT NULL,
         analyzed_at          DATETIME        DEFAULT NULL,
-        updated_at           DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        updated_at           DATETIME        DEFAULT NULL,
         PRIMARY KEY (id),
         UNIQUE KEY uq_github_id (github_id),
         UNIQUE KEY uq_username  (username),
